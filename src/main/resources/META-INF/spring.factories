@@ -1,0 +1,2 @@
+org.springframework.boot.autoconfigure.EnableAutoConfiguration=\
+com.yks.common.pm.config.ThreadPoolAutoConfiguration 

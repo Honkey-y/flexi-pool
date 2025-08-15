@@ -1,0 +1,66 @@
+# 线程池配置示例
+thread-pool:
+  # 自定义线程池配置
+  pools:
+    # 高优先级任务线程池
+    high-priority:
+      core-pool-size: 20
+      maximum-pool-size: 40
+      keep-alive-time: 30
+      time-unit: SECONDS
+      queue-capacity: 50
+      thread-name-prefix: "high-priority-pool"
+      rejected-execution-handler: "ABORT_POLICY"
+      allow-core-thread-time-out: true
+      prestart-all-core-threads: true
+    
+    # 低优先级任务线程池
+    low-priority:
+      core-pool-size: 1
+      maximum-pool-size: 3
+      keep-alive-time: 120
+      time-unit: SECONDS
+      queue-capacity: 200
+      thread-name-prefix: "low-priority-pool"
+      rejected-execution-handler: "DISCARD_POLICY"
+      allow-core-thread-time-out: true
+      prestart-all-core-threads: false
+    
+    # IO密集型任务线程池
+    io-intensive:
+      core-pool-size: 10
+      maximum-pool-size: 20
+      keep-alive-time: 60
+      time-unit: SECONDS
+      queue-capacity: 500
+      thread-name-prefix: "io-intensive-pool"
+      rejected-execution-handler: "CALLER_RUNS_POLICY"
+      allow-core-thread-time-out: false
+      prestart-all-core-threads: false
+
+# 日志配置
+logging:
+  level:
+    com.yks.common.pm: DEBUG
+    root: INFO
+
+# Nacos配置忽略
+spring:
+  cloud:
+    config:
+        import-check:
+          enabled: false
+
+# 服务器配置
+server:
+  port: 8080
+
+# 管理端点配置
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,refresh
+  endpoint:
+    health:
+      show-details: always 
